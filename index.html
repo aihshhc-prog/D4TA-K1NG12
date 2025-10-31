@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data King</title>
+<style>
+    /* Genel stil */
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: #0a0a0a;
+        color: #00ffcc;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    h1.glitch {
+        font-size: 4em;
+        position: relative;
+        color: #00ffcc;
+    }
+
+    h1.glitch::before,
+    h1.glitch::after {
+        content: "DATA KING";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.8;
+    }
+
+    h1.glitch::before {
+        left: 2px;
+        text-shadow: -2px 0 red;
+        animation: glitchTop 1s infinite linear alternate-reverse;
+    }
+
+    h1.glitch::after {
+        left: -2px;
+        text-shadow: -2px 0 blue;
+        animation: glitchBottom 1s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchTop {
+        0% { transform: translate(0, -2px); }
+        20% { transform: translate(-2px, 2px); }
+        40% { transform: translate(2px, -2px); }
+        60% { transform: translate(-2px, 1px); }
+        80% { transform: translate(2px, 0); }
+        100% { transform: translate(0, 2px); }
+    }
+
+    @keyframes glitchBottom {
+        0% { transform: translate(0, 2px); }
+        20% { transform: translate(2px, -2px); }
+        40% { transform: translate(-2px, 2px); }
+        60% { transform: translate(1px, -1px); }
+        80% { transform: translate(-2px, 0); }
+        100% { transform: translate(0, -2px); }
+    }
+
+    /* Admin panel */
+    #adminPanel {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        background: rgba(0,0,0,0.6);
+        padding: 10px 14px;
+        border-radius: 8px;
+        color: #00ffcc;
+        z-index: 1000;
+    }
+
+    #adminPanel button {
+        padding: 6px 10px;
+        font-size: 13px;
+        margin-bottom: 6px;
+        cursor: pointer;
+        background: transparent;
+        border: 1px solid #00ffcc;
+        color: #00ffcc;
+        border-radius: 4px;
+    }
+
+    #adminControls {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    #adminControls button {
+        border: none;
+        background: #00ffcc;
+        color: #0a0a0a;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1 class="glitch">DATA KING</h1>
+
+<!-- Admin Panel -->
+<div id="adminPanel">
+    <button id="adminBtn">Admin Girişi</button>
+    <div id="adminControls">
+        <button onclick="degistirArkaPlan()">Arka Planı Değiştir</button>
+        <button onclick="sihirliMesaj()">Sihirli Mesaj Göster</button>
+        <button onclick="alert('Yeni Emoji Eklendi 🎉')">Emoji Ekle</button>
+    </div>
+</div>
+
+<script>
+    // Admin şifre
+    const adminPassword = "dataKing2025";
+
+    document.getElementById("adminBtn").addEventListener("click", function(){
+        const pass = prompt("Admin şifresini gir:");
+        if(pass === adminPassword){
+            document.getElementById("adminControls").style.display = "flex";
+            alert("Admin modu aktif ✅");
+        } else {
+            alert("Şifre yanlış ❌");
+        }
+    });
+
+    // Admin işlevleri
+    function degistirArkaPlan(){
+        const colors = ["#0a0a0a","#1a1a2e","#2e1a1a","#0a2e1a","#2e2e2e"];
+        document.body.style.background = colors[Math.floor(Math.random()*colors.length)];
+    }
+
+    function sihirliMesaj(){
+        const mesajlar = [
+            "Sanal dünya senin!",
+            "Hacking modu aktif 😎",
+            "DATA KING tarzı glitch!",
+            "Sanal güçler seninle!"
+        ];
+        alert(mesajlar[Math.floor(Math.random()*mesajlar.length)]);
+    }
+</script>
+
+</body>
+</html>
